@@ -22,7 +22,7 @@ tasks:
         shell: bash
 
 environments:
-  main:
+  deploy-scratchydog-site-ch4:
     cronjobs:
       - name: drush hourly cron
         schedule: "M * * * *"
@@ -30,5 +30,4 @@ environments:
         service: cli
     routes:
       - nginx:
-        - drupal-base.scratchydog.net
-        - lagoon.scratchydog.net
+        - ch4-drupal-base.scratchydog.net
