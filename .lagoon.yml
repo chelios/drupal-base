@@ -30,5 +30,4 @@ environments:
         service: cli
     routes:
       - nginx:
-        - drupal-base.scratchydog.net
-        - lagoon.scratchydog.net
+        - ch4-drupal-base.scratchydog.net
