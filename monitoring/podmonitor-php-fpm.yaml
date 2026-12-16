@@ -1,0 +1,19 @@
+# Applied by hand, NOT by Lagoon: `kubectl -n <env-namespace> apply -f monitoring/podmonitor-php-fpm.yaml`
+# Scrapes the php-fpm_exporter sidecar process in the php container (port 9253).
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: php-fpm-exporter
+  namespace: glyn-drupal-base-aws-main   # change to the target Lagoon environment namespace
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: nginx
+      app.kubernetes.io/name: nginx-php-persistent
+  podMetricsEndpoints:
+    - portNumber: 9253   # container port isn't declared in the Lagoon pod spec, so use the number
+      path: /metrics
+      interval: 30s
+  podTargetLabels:
+    - lagoon.sh/project
+    - lagoon.sh/environment
